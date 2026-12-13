@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: studentmanagement
+  datasource:
+    # PostgreSQL connection
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      # Hibernate / JPA
+      ddl-auto: update
+    show-sql: ${DB_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+      continue-on-error: false
+server:
+  # Application port
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        # Actuator
+        include: health,info
+  endpoint:
+    health:
+      show-details: ${HEALTH_SHOW_DETAILS:never}
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db

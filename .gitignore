@@ -1,0 +1,26 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Maven build files
+target/
+.m2-local/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Application logs
+*.log
+
+# Docker image archives
+*.tar
+*.tar.gz
+
+# Lab evidence
+Lab-Evidence/
